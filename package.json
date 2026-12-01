@@ -1,0 +1,30 @@
+{
+  "name": "dsh-persian-rtl",
+  "version": "1.0.0",
+  "description": "پلاگین فارسی‌سازی و راست‌چین‌سازی DeepSeek Harness — Persian localization and RTL layout for DeepSeek Harness",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "fonts", "README.md", "LICENSE"],
+  "engines": { "dsh": ">=0.2.0-0 <0.3.0" },
+  "peerDependencies": { "@deepseek-ai/schemastery": "*" },
+  "devDependencies": { "esbuild": "^0.25.0" },
+  "scripts": { "build": "node scripts/build.mjs" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "keywords": ["dsh-plugin", "deepseek-harness", "persian", "farsi", "rtl", "i18n", "l10n"],
+  "license": "MIT"
+}
